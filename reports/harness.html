@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Харнесс исследования воронки: что реально работает</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1d1d1f; --muted:#62626a; --line:#e3e3e8; --bg:#fff;
+          --soft:#f6f6f8; --mark:#257de0; --range:#9dc8f7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#ececf0; --muted:#a1a1a8; --line:#33333a; --bg:#151518; --soft:#1e1e23;
+            --mark:#338ced; --range:#1757ac; }
+  }
+  body { font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         color:var(--fg); background:var(--bg); max-width:960px; margin:40px auto; padding:0 20px; }
+  h1 { font-size:26px; line-height:1.25; margin-bottom:4px; }
+  h2 { font-size:19px; margin-top:40px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  p.lead, .note { color:var(--muted); }
+  p.lead { margin-top:0; }
+  .note { font-size:13.5px; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 8px; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { font-size:13px; color:var(--muted); font-weight:600; }
+  .box { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:4px 16px; }
+  code { font-family:ui-monospace, Menlo, monospace; font-size:13px; background:var(--soft);
+         padding:1px 4px; border-radius:4px; }
+</style>
+</head>
+<body>
+
+<h1>Харнесс исследования воронки</h1>
+<p class="lead">Что из инструментов Claude Code реально работает на это исследование: что делает и зачем.
+Неиспользуемые skills, MCP-серверы и субагенты сюда не входят. Состояние на 20.12.2026.</p>
+
+<div class="box">
+<p><b>Коротко.</b> Работу держат три вещи: памятка <code>CLAUDE.md</code> с порядком и правилами данных,
+субагент <b>plan-reviewer</b>, который проверяет план до кода, и «ок» владельца перед сборкой. Из skills
+применён <b>dataviz</b>, из MCP-серверов <b>Playwright</b>.</p>
+</div>
+
+<h2>Файлы в репозитории</h2>
+<div class="scroll"><table>
+<tr><th>Файл</th><th>Что делает</th><th>Зачем</th></tr>
+<tr><td><code>CLAUDE.md</code></td><td>Порядок работы, правила данных, команда сборки, проверка перед
+«готово».</td><td>Каждая новая сессия знает, что лог нельзя печатать и копировать, а код идёт после
+плана.</td></tr>
+<tr><td><code>.gitignore</code></td><td>Не пускает в git лог, сырые данные и локальные настройки.</td>
+<td>Чужие личные данные не попадут в историю по ошибке.</td></tr>
+<tr><td><code>PLAN.md</code></td><td>Вопрос, колонки, метод, список публикуемого, ограничения.</td>
+<td>Сборка делает только то, что записано и согласовано.</td></tr>
+<tr><td><code>PLAN_REVIEW.md</code></td><td>Замечания ревьюера и строка <code>APPROVED</code>.</td>
+<td>Видно, что план проверен до кода.</td></tr>
+</table></div>
+
+<h2>Субагент</h2>
+<div class="scroll"><table>
+<tr><th>Субагент</th><th>Что делает</th><th>Что дал</th></tr>
+<tr><td><code>plan-reviewer</code></td><td>Читает план и код бота, пишет только в
+<code>PLAN_REVIEW.md</code>. Права: Read, Grep, Glob, Write. Лог не открывает.</td>
+<td>Пять раундов. Нашёл, что доли по типу нельзя считать без связи строк, что проверки остановили бы
+сборку на обычных строках и почему у писем после приглашения нет города.</td></tr>
+</table></div>
+
+<h2>Skills</h2>
+<div class="scroll"><table>
+<tr><th>Skill</th><th>Что делает</th><th>Как применён</th></tr>
+<tr><td><code>dataviz</code></td><td>Правила для графиков: форма, цвет, подписи, тёмная тема.</td>
+<td>Доли в отчёте показаны точкой с интервалом рядом с числами, цвета взяты из его палитры.</td></tr>
+</table></div>
+
+<h2>MCP-серверы</h2>
+<div class="scroll"><table>
+<tr><th>Сервер</th><th>Что делает</th><th>Как применён</th></tr>
+<tr><td><code>playwright</code></td><td>Открывает страницу в браузере и читает её содержимое.</td>
+<td>Отчёт открыт после сборки, числа на странице сверены с таблицами.</td></tr>
+</table></div>
+
+<h2>Решения владельца</h2>
+<div class="scroll"><table>
+<tr><th>Решение</th><th>Что изменило</th></tr>
+<tr><td>Ссылка на профиль как ключ</td><td>Разрешена только для связи строк в памяти. Без неё ответы
+нельзя отнести к городу и дню отправки.</td></tr>
+<tr><td>«Ок» на план</td><td>Только после него появился код сборки.</td></tr>
+</table></div>
+
+<h2>Из чего состоит сборка</h2>
+<p class="note">Не инструменты агента, а то, что работает при запуске.</p>
+<div class="scroll"><table>
+<tr><th>Компонент</th><th>Что делает</th><th>Зачем</th></tr>
+<tr><td><code>scripts/build.py</code></td><td>Читает лог по пути из <code>LOG_CSV</code>, пишет агрегаты
+и оба отчёта.</td><td>Всё пересобирается одной командой.</td></tr>
+<tr><td>Python без библиотек</td><td>Модуль <code>csv</code>, от строки остаются только разрешённые
+колонки.</td><td>Ничего не нужно устанавливать.</td></tr>
+<tr><td>Контрольные проверки</td><td>Сверяют статусы, ключи и суммы по группам.</td>
+<td>При расхождении сборка останавливается и не печатает содержимое строк.</td></tr>
+</table></div>
+
+</body>
+</html>

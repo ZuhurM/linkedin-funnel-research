@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Воронка откликов linkedin-bot</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1d1d1f; --muted:#62626a; --line:#e3e3e8; --bg:#fff;
+          --soft:#f6f6f8; --mark:#257de0; --range:#9dc8f7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#ececf0; --muted:#a1a1a8; --line:#33333a; --bg:#151518; --soft:#1e1e23;
+            --mark:#338ced; --range:#1757ac; }
+  }
+  body { font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         color:var(--fg); background:var(--bg); max-width:960px; margin:40px auto; padding:0 20px; }
+  h1 { font-size:26px; line-height:1.25; margin-bottom:4px; }
+  h2 { font-size:19px; margin-top:40px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  p.lead, .note { color:var(--muted); }
+  p.lead { margin-top:0; }
+  .note { font-size:13.5px; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 8px; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { font-size:13px; color:var(--muted); font-weight:600; }
+  .box { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:4px 16px; }
+  code { font-family:ui-monospace, Menlo, monospace; font-size:13px; background:var(--soft);
+         padding:1px 4px; border-radius:4px; }
+
+  .num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .scroll td:first-child { white-space:nowrap; }
+  .plot { width:34%; min-width:180px; }
+  .track { position:relative; height:22px; }
+  .track i { position:absolute; display:block; }
+  .avg { top:-8px; bottom:-8px; border-left:1.5px dashed var(--muted); }
+  .ci { top:8px; height:6px; border-radius:3px; background:var(--range); }
+  .dot { top:5px; width:12px; height:12px; margin-left:-6px; border-radius:50%;
+         background:var(--mark); box-shadow:0 0 0 2px var(--bg); }
+  .scale { display:flex; justify-content:space-between; font-weight:400; }
+</style>
+</head>
+<body>
+
+<h1>Кто отвечает на письма linkedin-bot</h1>
+<p class="lead">Воронка откликов, лог с 12.08.2026 по 19.12.2026.
+Единица счёта: человек, получивший письмо.</p>
+
+<div class="box">
+<p><b>Ответили 12 из 136 (8,8%)</b>, 95% интервал от
+5,1 до 14,8%. Ещё с 20 адресатами был разговор, но сам
+ответ бот не видел, поэтому настоящая доля скорее выше.</p>
+<p>Интервал каждой группы включает общую долю, поэтому уверенно сказать, что какая-то группа отвечает чаще или реже остальных, по этим данным нельзя.</p>
+<p>Влияние правил humanizer оценить пока нельзя: писем с 18.12.2026 меньше 5.</p>
+</div>
+
+<h2>Воронка</h2>
+<table>
+<tr><th>Этап</th><th class="num">Людей</th></tr>
+<tr><td>Получили письмо</td><td class="num">136</td></tr>
+<tr><td>Ответили</td><td class="num">12 из 136 (8,8%)</td></tr>
+<tr><td>Разговор без видимого ответа</td><td class="num">20</td></tr>
+</table>
+<p class="note">Справочно: приглашение в контакты отправлено 214 людям. Это не первый
+этап воронки: часть писем ушла без приглашения, поэтому конверсия из приглашения в письмо не считается.</p>
+
+<h2>Как читать таблицы</h2>
+<p>Точка показывает долю ответивших, полоса вокруг неё 95% интервал Уилсона, пунктир общую долю
+8,8%. Чем меньше группа, тем длиннее полоса. «Разговоры» в долю не входят.</p>
+
+<h2>Тип адресата</h2>
+<div class="scroll"><table>
+<tr><th>Тип</th><th class="num">Ответили</th>
+  <th class="plot"><span class="scale"><span>0%</span><span>20%</span><span>40%</span></span></th>
+  <th class="num">95% интервал</th><th class="num">Разговоры</th></tr>
+<tr><td>коллеги</td>
+  <td class="num">4 из 45 (8,9%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 8,9%, интервал от 3,5 до 20,7%" title="доля 8,9%, интервал от 3,5 до 20,7%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:8.75%;width:43.00%"></i>
+    <i class="dot" style="left:22.25%"></i></div></td>
+  <td class="num">3,5–20,7%</td>
+  <td class="num">12</td></tr>
+<tr><td>HR</td>
+  <td class="num">2 из 33 (6,1%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 6,1%, интервал от 1,7 до 19,6%" title="доля 6,1%, интервал от 1,7 до 19,6%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:4.25%;width:44.75%"></i>
+    <i class="dot" style="left:15.25%"></i></div></td>
+  <td class="num">1,7–19,6%</td>
+  <td class="num">4</td></tr>
+<tr><td>рекрутеры</td>
+  <td class="num">0 из 19 (0,0%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 0,0%, интервал от 0,0 до 16,8%" title="доля 0,0%, интервал от 0,0 до 16,8%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:0.00%;width:42.00%"></i>
+    <i class="dot" style="left:0.00%"></i></div></td>
+  <td class="num">0,0–16,8%</td>
+  <td class="num">0</td></tr>
+<tr><td>не записано</td>
+  <td class="num">6 из 39 (15,4%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 15,4%, интервал от 7,2 до 29,7%" title="доля 15,4%, интервал от 7,2 до 29,7%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:18.00%;width:56.25%"></i>
+    <i class="dot" style="left:38.50%"></i></div></td>
+  <td class="num">7,2–29,7%</td>
+  <td class="num">4</td></tr>
+</table></div>
+<p>Разговоры без видимого ответа: коллеги 12 из 45, HR 4 из 33, рекрутеры 0 из 19, не записано 4 из 39.
+Распределены они неравномерно, поэтому и недоучёт ответов у групп может быть разным.</p>
+
+<h2>Направление</h2>
+<div class="scroll"><table>
+<tr><th>Направление</th><th class="num">Ответили</th>
+  <th class="plot"><span class="scale"><span>0%</span><span>20%</span><span>40%</span></span></th>
+  <th class="num">95% интервал</th><th class="num">Разговоры</th></tr>
+<tr><td>BA</td>
+  <td class="num">3 из 45 (6,7%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 6,7%, интервал от 2,3 до 17,9%" title="доля 6,7%, интервал от 2,3 до 17,9%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:5.75%;width:39.00%"></i>
+    <i class="dot" style="left:16.75%"></i></div></td>
+  <td class="num">2,3–17,9%</td>
+  <td class="num">6</td></tr>
+<tr><td>PM</td>
+  <td class="num">3 из 32 (9,4%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 9,4%, интервал от 3,2 до 24,2%" title="доля 9,4%, интервал от 3,2 до 24,2%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:8.00%;width:52.50%"></i>
+    <i class="dot" style="left:23.50%"></i></div></td>
+  <td class="num">3,2–24,2%</td>
+  <td class="num">4</td></tr>
+<tr><td>не записано</td>
+  <td class="num">6 из 59 (10,2%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 10,2%, интервал от 4,7 до 20,5%" title="доля 10,2%, интервал от 4,7 до 20,5%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:11.75%;width:39.50%"></i>
+    <i class="dot" style="left:25.50%"></i></div></td>
+  <td class="num">4,7–20,5%</td>
+  <td class="num">10</td></tr>
+</table></div>
+<p class="note">Тип адресата бот пишет с 18.09.2026, направление с 24.09.2026. «Не записано» в обеих
+таблицах это в основном ранние письма, а не особая категория людей.</p>
+
+<h2>Город вакансии</h2>
+<div class="scroll"><table>
+<tr><th>Город</th><th class="num">Ответили</th>
+  <th class="plot"><span class="scale"><span>0%</span><span>20%</span><span>40%</span></span></th>
+  <th class="num">95% интервал</th><th class="num">Разговоры</th></tr>
+<tr><td>Dubai</td>
+  <td class="num">9 из 92 (9,8%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 9,8%, интервал от 5,2 до 17,6%" title="доля 9,8%, интервал от 5,2 до 17,6%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:13.00%;width:31.00%"></i>
+    <i class="dot" style="left:24.50%"></i></div></td>
+  <td class="num">5,2–17,6%</td>
+  <td class="num">15</td></tr>
+<tr><td>Abu Dhabi</td>
+  <td class="num">3 из 28 (10,7%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 10,7%, интервал от 3,7 до 27,2%" title="доля 10,7%, интервал от 3,7 до 27,2%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:9.25%;width:58.75%"></i>
+    <i class="dot" style="left:26.75%"></i></div></td>
+  <td class="num">3,7–27,2%</td>
+  <td class="num">2</td></tr>
+<tr><td>прочее</td>
+  <td class="num">0 из 16 (0,0%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 0,0%, интервал от 0,0 до 19,4%" title="доля 0,0%, интервал от 0,0 до 19,4%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:0.00%;width:48.50%"></i>
+    <i class="dot" style="left:0.00%"></i></div></td>
+  <td class="num">0,0–19,4%</td>
+  <td class="num">3</td></tr>
+</table></div>
+<p class="note">«Прочее»: другие города, а также вакансии, где указана только страна или регион. У писем
+после принятого приглашения город взят из самого приглашения.</p>
+
+<h2>День недели отправки</h2>
+<div class="scroll"><table>
+<tr><th>День</th><th class="num">Ответили</th>
+  <th class="plot"><span class="scale"><span>0%</span><span>20%</span><span>40%</span></span></th>
+  <th class="num">95% интервал</th><th class="num">Разговоры</th></tr>
+<tr><td>понедельник</td>
+  <td class="num">3 из 30 (10,0%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 10,0%, интервал от 3,5 до 25,6%" title="доля 10,0%, интервал от 3,5 до 25,6%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:8.75%;width:55.25%"></i>
+    <i class="dot" style="left:25.00%"></i></div></td>
+  <td class="num">3,5–25,6%</td>
+  <td class="num">1</td></tr>
+<tr><td>вторник</td>
+  <td class="num">0 из 15 (0,0%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 0,0%, интервал от 0,0 до 20,4%" title="доля 0,0%, интервал от 0,0 до 20,4%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:0.00%;width:51.00%"></i>
+    <i class="dot" style="left:0.00%"></i></div></td>
+  <td class="num">0,0–20,4%</td>
+  <td class="num">4</td></tr>
+<tr><td>среда</td>
+  <td class="num">3 из 19 (15,8%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 15,8%, интервал от 5,5 до 37,6%" title="доля 15,8%, интервал от 5,5 до 37,6%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:13.75%;width:80.25%"></i>
+    <i class="dot" style="left:39.50%"></i></div></td>
+  <td class="num">5,5–37,6%</td>
+  <td class="num">3</td></tr>
+<tr><td>четверг</td>
+  <td class="num">3 из 24 (12,5%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 12,5%, интервал от 4,3 до 31,0%" title="доля 12,5%, интервал от 4,3 до 31,0%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:10.75%;width:66.75%"></i>
+    <i class="dot" style="left:31.25%"></i></div></td>
+  <td class="num">4,3–31,0%</td>
+  <td class="num">2</td></tr>
+<tr><td>пятница</td>
+  <td class="num">3 из 24 (12,5%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 12,5%, интервал от 4,3 до 31,0%" title="доля 12,5%, интервал от 4,3 до 31,0%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:10.75%;width:66.75%"></i>
+    <i class="dot" style="left:31.25%"></i></div></td>
+  <td class="num">4,3–31,0%</td>
+  <td class="num">4</td></tr>
+<tr><td>суббота</td>
+  <td class="num">0 из 12 (0,0%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 0,0%, интервал от 0,0 до 24,2%" title="доля 0,0%, интервал от 0,0 до 24,2%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:0.00%;width:60.50%"></i>
+    <i class="dot" style="left:0.00%"></i></div></td>
+  <td class="num">0,0–24,2%</td>
+  <td class="num">4</td></tr>
+<tr><td>воскресенье</td>
+  <td class="num">0 из 12 (0,0%)</td>
+  <td class="plot"><div class="track" role="img" aria-label="доля 0,0%, интервал от 0,0 до 24,2%" title="доля 0,0%, интервал от 0,0 до 24,2%">
+    <i class="avg" style="left:22.00%"></i>
+    <i class="ci" style="left:0.00%;width:60.50%"></i>
+    <i class="dot" style="left:0.00%"></i></div></td>
+  <td class="num">0,0–24,2%</td>
+  <td class="num">2</td></tr>
+</table></div>
+<p class="note">День зависит от того, когда владелец запускал бота, поэтому он смешан с другими
+признаками письма.</p>
+
+<h2>До и после правил humanizer</h2>
+<table>
+<tr><th>Период</th><th class="num">Писем</th></tr>
+<tr><td>до 17.12.2026 включительно</td><td class="num">не меньше 132</td></tr>
+<tr><td>с 18.12.2026 (день перехода и после)</td><td class="num">меньше 5</td></tr>
+</table>
+<p>Доли по периодам не показаны намеренно: вторая группа слишком мала, и ответы на свежие письма ещё
+могут прийти. К вопросу стоит вернуться, когда после 18.12.2026 наберётся несколько десятков писем.</p>
+
+<h2>Ограничения</h2>
+<ul>
+<li>Писем 136, ответов 12. Один ответ заметно двигает долю группы.</li>
+<li>Бот начал отмечать ответы 15.11.2026 и видит только последнее сообщение переписки. Адресатов с
+одинаковыми именами он не отмечает.</li>
+<li>Признаки связаны между собой и со временем отправки. Пересечения не считались из-за малых чисел,
+поэтому разницу по одному признаку может создавать другой.</li>
+<li>Писем без типа адресата: 39, без направления:
+59, без города: 0. Неподтверждённых отправок:
+0.</li>
+<li>Группы меньше 5 писем объединены в «прочее».</li>
+</ul>
+
+<h2>Данные</h2>
+<p class="note">Все числа взяты из таблиц <code>data/processed/</code>. Имён, ссылок, компаний и текстов
+писем в исследовании нет. Метод описан в <code>PLAN.md</code>.</p>
+
+</body>
+</html>
