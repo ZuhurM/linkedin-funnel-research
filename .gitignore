@@ -2,3 +2,5 @@ log.csv
 data/raw/
 .claude/settings.local.json
 .DS_Store
+__pycache__/
+.playwright-mcp/

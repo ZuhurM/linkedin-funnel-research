@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Сборка исследования: лог бота -> агрегаты -> отчёты. Метод описан в PLAN.md.
 
-Запуск: LOG_CSV=<путь к логу> python3 scripts/build.py
+Полная сборка: LOG_CSV=<путь к логу> python3 scripts/build.py
+Только отчёты из готовых таблиц, без лога: python3 scripts/build.py --reports-only
 """
+import argparse
 import csv
 import html
 import math
@@ -28,6 +30,8 @@ EMPTY, OTHER, HIDDEN = "не записано", "прочее", "скрыто"
 MIN_GROUP = 5
 LESS = f"меньше {MIN_GROUP}"
 SWITCH_DAY = "2026-12-18"  # день, когда правила humanizer попали в код бота
+TABLES = ("overview.csv", "by_contact_type.csv", "by_direction.csv", "by_city.csv",
+          "by_weekday.csv", "before_after.csv", "data_quality.csv")
 GROUP_HEADER = ["group", "letters", "replies", "reply_pct", "ci_low_pct", "ci_high_pct", "talks"]
 
 
@@ -479,18 +483,38 @@ HARNESS = """
 """
 
 
-def main():
-    rows = read_log()
-    check_rows(rows)
-    letters = build_letters(rows)
-    PROCESSED.mkdir(parents=True, exist_ok=True)
+def write_reports():
     REPORTS.mkdir(parents=True, exist_ok=True)
-    print(f"Прочитано строк лога: {len(rows)}, проверки пройдены")
-    write_tables(rows, letters)
     build_report()
     (REPORTS / "harness.html").write_text(
         page("Харнесс исследования воронки: что реально работает", STYLE, HARNESS), encoding="utf-8")
     print("  reports/harness.html")
+
+
+def check_tables():
+    missing = [name for name in TABLES if not (PROCESSED / name).is_file()]
+    if missing:
+        stop("в data/processed/ нет таблиц " + ", ".join(missing) +
+             ". Верните их из git или сделайте полную сборку с LOG_CSV")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Сборка исследования воронки откликов")
+    parser.add_argument("--reports-only", action="store_true",
+                        help="пересобрать отчёты из data/processed/ без лога")
+    if parser.parse_args().reports_only:
+        check_tables()
+        print("Отчёты из готовых таблиц data/processed/, лог не читается")
+        write_reports()
+        print("Готово")
+        return
+    rows = read_log()
+    check_rows(rows)
+    letters = build_letters(rows)
+    PROCESSED.mkdir(parents=True, exist_ok=True)
+    print(f"Прочитано строк лога: {len(rows)}, проверки пройдены")
+    write_tables(rows, letters)
+    write_reports()
     print("Готово")
 
 

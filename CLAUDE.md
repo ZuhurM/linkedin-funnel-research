@@ -25,6 +25,12 @@ LOG_CSV=<путь к логу> python3 scripts/build.py
 ```
 Пишет `data/processed/*.csv`, `reports/report.html`, `reports/harness.html`.
 
+Без лога, только отчёты из сохранённых таблиц:
+```
+python3 scripts/build.py --reports-only
+```
+`LOG_CSV` не читается, таблицы не меняются. Если таблицы нет, сборка останавливается. Подходит после правок текста или вида отчётов; после правок метода нужна полная сборка.
+
 ## Проверка перед «готово»
 - Удалить `data/processed/*.csv` и `reports/*.html`, собрать заново, показать вывод.
 - `grep -ri "linkedin.com" data/processed reports` ничего не находит; в заголовках таблиц нет личных колонок.
